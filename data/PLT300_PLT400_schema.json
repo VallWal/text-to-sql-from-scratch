@@ -1,0 +1,783 @@
+{
+  "source": "PLT300_PLT400_SQLite_ready(1).xlsx",
+  "source_sheet": "sqlite_schema",
+  "database": "SQLite",
+  "tables": {
+    "documents": {
+      "columns": {
+        "doc_id": {
+          "description": "Stable document identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "filename": {
+          "description": "Original attached filename",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "manual_part_no": {
+          "description": "Manual/document number",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "primary_product": {
+          "description": "Main product named by document",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "language": {
+          "description": "Language/scope note",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "pdf_pages": {
+          "description": "Number of pages in attached PDF",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "printed_page_start": {
+          "description": "First printed manual page in excerpt",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "printed_page_end": {
+          "description": "Last printed manual page in excerpt",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "scope_note": {
+          "description": "Extraction/scope note",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "products": {
+      "columns": {
+        "product_id": {
+          "description": "Stable product/entity identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "product_name": {
+          "description": "Product/entity display name",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "product_type": {
+          "description": "Device/product type",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "generation": {
+          "description": "Generation as printed",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "parent_product_id": {
+          "description": "Parent/system product where applicable",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "intended_use": {
+          "description": "Intended use as stated",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "notes": {
+          "description": "Source-aware extraction note",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "relations": {
+      "columns": {
+        "relation_id": {
+          "description": "Stable relation identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "subject_id": {
+          "description": "Subject product/entity ID or text",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "relation_type": {
+          "description": "Machine-friendly relationship",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "object_id_or_name": {
+          "description": "Object product ID or external entity name",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "relation_category": {
+          "description": "Compatibility/control/software/data category",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "details": {
+          "description": "Source wording/clarification",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "components": {
+      "columns": {
+        "component_id": {
+          "description": "Stable component identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "product_id": {
+          "description": "Owning product",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": false
+        },
+        "item_no": {
+          "description": "Number shown in product overview",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "component_name": {
+          "description": "Component name",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "notes": {
+          "description": "Optional note",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "specifications": {
+      "columns": {
+        "spec_id": {
+          "description": "Stable specification identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "entity_id": {
+          "description": "Product/entity being specified",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": false
+        },
+        "category": {
+          "description": "Specification category",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "parameter": {
+          "description": "Specification name",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "raw_value": {
+          "description": "Value preserved from the manual",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "numeric_value": {
+          "description": "Single queryable numeric value where applicable",
+          "unit": null,
+          "sql_type": "REAL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "min_value": {
+          "description": "Lower bound for ranges",
+          "unit": null,
+          "sql_type": "REAL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "max_value": {
+          "description": "Upper bound for ranges",
+          "unit": null,
+          "sql_type": "REAL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "unit": {
+          "description": "SI/technical unit",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "comparator": {
+          "description": "Examples: <, ≤, ≥, maximum",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "condition": {
+          "description": "Condition/qualifier such as distance or +ppm",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "standard": {
+          "description": "Referenced standard",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "symbols_labels": {
+      "columns": {
+        "symbol_id": {
+          "description": "Stable symbol/label identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "product_id": {
+          "description": "Related product",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": false
+        },
+        "record_type": {
+          "description": "Product symbol or laser label",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "name": {
+          "description": "Short name",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "description": {
+          "description": "Meaning/instruction",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "technical_details": {
+          "description": "Technical label text where useful",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "procedures": {
+      "columns": {
+        "procedure_id": {
+          "description": "Stable step identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "product_id": {
+          "description": "Related product",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": false
+        },
+        "procedure_name": {
+          "description": "Procedure group",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "step_no": {
+          "description": "Step order",
+          "unit": null,
+          "sql_type": "INTEGER NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "instruction": {
+          "description": "Instruction text",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    },
+    "safety_rules": {
+      "columns": {
+        "safety_id": {
+          "description": "Stable safety-rule identifier",
+          "unit": null,
+          "sql_type": "TEXT PRIMARY KEY",
+          "primary_key": true,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "product_id": {
+          "description": "Related product/battery entity",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": false
+        },
+        "category": {
+          "description": "Safety topic",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "severity": {
+          "description": "WARNING/CAUTION/INFO when explicitly applicable",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "instruction": {
+          "description": "Safety instruction or compatibility note",
+          "unit": null,
+          "sql_type": "TEXT NOT NULL",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": false
+        },
+        "source_doc_id": {
+          "description": "Source document",
+          "unit": null,
+          "sql_type": "TEXT FOREIGN KEY",
+          "primary_key": false,
+          "foreign_key": true,
+          "nullable": true
+        },
+        "source_pdf_page": {
+          "description": "1-based PDF page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_printed_page": {
+          "description": "Printed manual page",
+          "unit": null,
+          "sql_type": "INTEGER",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        },
+        "source_section": {
+          "description": "Manual section",
+          "unit": null,
+          "sql_type": "TEXT",
+          "primary_key": false,
+          "foreign_key": false,
+          "nullable": true
+        }
+      }
+    }
+  },
+  "relationships": [
+    {
+      "parent_table": "products",
+      "parent_column": "product_id",
+      "child_table": "products",
+      "child_column": "parent_product_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "products",
+      "child_column": "source_doc_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "relations",
+      "child_column": "source_doc_id"
+    },
+    {
+      "parent_table": "products",
+      "parent_column": "product_id",
+      "child_table": "components",
+      "child_column": "product_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "components",
+      "child_column": "source_doc_id"
+    },
+    {
+      "parent_table": "products",
+      "parent_column": "product_id",
+      "child_table": "specifications",
+      "child_column": "entity_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "specifications",
+      "child_column": "source_doc_id"
+    },
+    {
+      "parent_table": "products",
+      "parent_column": "product_id",
+      "child_table": "symbols_labels",
+      "child_column": "product_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "symbols_labels",
+      "child_column": "source_doc_id"
+    },
+    {
+      "parent_table": "products",
+      "parent_column": "product_id",
+      "child_table": "procedures",
+      "child_column": "product_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "procedures",
+      "child_column": "source_doc_id"
+    },
+    {
+      "parent_table": "products",
+      "parent_column": "product_id",
+      "child_table": "safety_rules",
+      "child_column": "product_id"
+    },
+    {
+      "parent_table": "documents",
+      "parent_column": "doc_id",
+      "child_table": "safety_rules",
+      "child_column": "source_doc_id"
+    }
+  ]
+}
